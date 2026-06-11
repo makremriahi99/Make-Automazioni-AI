@@ -1,0 +1,119 @@
+{
+  "flow": [
+    {
+      "id": 1,
+      "mapper": {
+        "limit": "10",
+        "timeMax": "{{formatDate(addDays(now; 1); \"YYYY-MM-DD\")}}",
+        "timeMin": "{{formatDate(addDays(now; 1); \"YYYY-MM-DD\")}}",
+        "calendar": "YOUR_CALENDAR_EMAIL@gmail.com",
+        "singleEvents": false
+      },
+      "module": "google-calendar:searchEvents",
+      "version": 5,
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "parameters": {
+        "__IMTCONN__": 0
+      }
+    },
+    {
+      "id": 2,
+      "mapper": {
+        "from": "drive",
+        "sheetId": "Foglio1",
+        "sortOrder": "asc",
+        "spreadsheetId": "YOUR_SPREADSHEET_ID",
+        "tableFirstRow": "A1:CZ1",
+        "includesHeaders": true,
+        "valueRenderOption": "FORMATTED_VALUE",
+        "dateTimeRenderOption": "FORMATTED_STRING"
+      },
+      "module": "google-sheets:filterRows",
+      "version": 2,
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      },
+      "parameters": {
+        "__IMTCONN__": 0
+      }
+    },
+    {
+      "id": 4,
+      "mapper": {
+        "model": "gpt-4o",
+        "top_p": "1",
+        "select": "chat",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Scrivi un messaggio WhatsApp professionale e cordiale in italiano.\nIl destinatario e {{2.}} e deve inviarmi entro domani {{formatDate(addDays(now; 1); \"DD/MM/YYYY\")}} i seguenti documenti: {{2.}}.\nFirma il messaggio a nome mio.\nIl messaggio deve essere breve, gentile e diretto.",
+            "imageDetail": "auto"
+          }
+        ],
+        "max_tokens": "2048",
+        "temperature": "1",
+        "n_completions": "1",
+        "response_format": "text"
+      },
+      "module": "openai-gpt-3:CreateCompletion",
+      "version": 1,
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      },
+      "parameters": {
+        "__IMTCONN__": 0
+      }
+    },
+    {
+      "id": 7,
+      "mapper": {
+        "to": "YOUR_WHATSAPP_PHONE_NUMBER_ID",
+        "type": "text",
+        "text": "{{4.choices[].message.content}}"
+      },
+      "module": "whatsapp-business-cloud:sendMessage",
+      "version": 1,
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0
+        }
+      },
+      "parameters": {
+        "__IMTCONN__": 0
+      }
+    }
+  ],
+  "name": "Promemoria Documenti via WhatsApp",
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "designer": {
+      "orphans": []
+    },
+    "scenario": {
+      "dlq": false,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "roundtrips": 1,
+      "sequential": false,
+      "freshVariables": false,
+      "autoCommitTriggerLast": true
+    }
+  },
+  "scheduling": {
+    "time": "09:00",
+    "type": "daily"
+  }
+}

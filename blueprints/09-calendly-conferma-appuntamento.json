@@ -1,0 +1,104 @@
+{
+  "flow": [
+    {
+      "id": 8,
+      "mapper": {},
+      "module": "calendly:watchInvitees",
+      "version": 2,
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "parameters": {
+        "__IMTHOOK__": 0
+      }
+    },
+    {
+      "id": 14,
+      "mapper": {
+        "limit": "10",
+        "timeMax": "{{8.scheduled_event.end_time}}",
+        "timeMin": "{{8.scheduled_event.start_time}}",
+        "calendar": "YOUR_CALENDAR_EMAIL@gmail.com",
+        "singleEvents": false
+      },
+      "module": "google-calendar:searchEvents",
+      "version": 5,
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      },
+      "parameters": {
+        "__IMTCONN__": 0
+      }
+    },
+    {
+      "id": 13,
+      "mapper": {
+        "event": "{{14.id}}",
+        "append": false,
+        "summary": "{{8.name}} - Prima Visita",
+        "calendar": "YOUR_CALENDAR_EMAIL@gmail.com",
+        "allDayEvent": false,
+        "guestPermissions": {}
+      },
+      "module": "google-calendar:updateAnEvent",
+      "version": 5,
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      },
+      "parameters": {
+        "__IMTCONN__": 0
+      }
+    },
+    {
+      "id": 2,
+      "mapper": {
+        "to": [
+          "{{8.email}}"
+        ],
+        "subject": "{{8.name}}, confermato il Suo appuntamento",
+        "content": "<!-- HTML: Email conferma appuntamento. Variabili: {{8.name}}, {{8.email}}, {{8.scheduled_event.start_time}}, {{8.scheduled_event.end_time}}, {{8.scheduled_event.location.location}} -->",
+        "bodyType": "rawHtml"
+      },
+      "module": "google-email:sendAnEmail",
+      "version": 4,
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0
+        }
+      },
+      "parameters": {
+        "__IMTCONN__": 0
+      }
+    }
+  ],
+  "name": "Calendly Conferma Appuntamento + Aggiorna Calendario",
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "designer": {
+      "orphans": []
+    },
+    "scenario": {
+      "dlq": false,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "roundtrips": 1,
+      "sequential": false,
+      "freshVariables": false,
+      "autoCommitTriggerLast": true
+    }
+  },
+  "scheduling": {
+    "type": "immediately"
+  }
+}

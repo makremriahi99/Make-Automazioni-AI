@@ -1,0 +1,1680 @@
+{
+  "flow": [
+    {
+      "id": 1,
+      "mapper": {},
+      "module": "telegram:WatchUpdates",
+      "version": 1,
+      "metadata": {
+        "restore": {
+          "parameters": {
+            "__IMTHOOK__": {
+              "data": {
+                "editable": "false"
+              },
+              "label": "Trascrittore_bot"
+            }
+          }
+        },
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "parameters": [
+          {
+            "name": "__IMTHOOK__",
+            "type": "hook:telegramapi",
+            "label": "Webhook",
+            "required": true
+          }
+        ]
+      },
+      "parameters": {
+        "__IMTHOOK__": 3701210
+      }
+    },
+    {
+      "id": 2,
+      "mapper": {
+        "fileId": "{{1.message.attachment.file_id}}"
+      },
+      "module": "telegram:DownloadFile",
+      "version": 1,
+      "metadata": {
+        "expect": [
+          {
+            "name": "fileId",
+            "type": "text",
+            "label": "File ID",
+            "required": true
+          },
+          {
+            "name": "fileId",
+            "type": "text",
+            "label": "File ID",
+            "required": true
+          }
+        ],
+        "restore": {
+          "parameters": {
+            "__IMTCONN__": {
+              "data": {
+                "scoped": "true",
+                "connection": "telegram"
+              },
+              "label": "Trascrittore_bot"
+            }
+          }
+        },
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:telegram",
+            "label": "Connection",
+            "required": true
+          }
+        ]
+      },
+      "parameters": {
+        "__IMTCONN__": 13324085
+      }
+    },
+    {
+      "id": 3,
+      "mapper": {
+        "model": "whisper-1",
+        "prompt": "You are excellent at understanding Italian.",
+        "fileData": "{{2.fileOutput}}",
+        "fileName": "{{2.fileName}}",
+        "temperature": "1",
+        "response_format": "json"
+      },
+      "module": "openai-gpt-3:CreateTranscription",
+      "version": 1,
+      "metadata": {
+        "expect": [
+          {
+            "name": "fileName",
+            "type": "filename",
+            "label": "File Name",
+            "required": true
+          },
+          {
+            "name": "fileData",
+            "type": "buffer",
+            "label": "File Data",
+            "required": true
+          },
+          {
+            "name": "model",
+            "type": "select",
+            "label": "Model",
+            "required": true
+          },
+          {
+            "name": "prompt",
+            "type": "text",
+            "label": "Prompt"
+          },
+          {
+            "name": "temperature",
+            "type": "number",
+            "label": "Temperature",
+            "validate": {
+              "max": 1,
+              "min": 0
+            }
+          },
+          {
+            "name": "language",
+            "type": "text",
+            "label": "Language"
+          },
+          {
+            "name": "response_format",
+            "type": "select",
+            "label": "Response Format",
+            "validate": {
+              "enum": [
+                "json",
+                "text",
+                "srt",
+                "verbose_json",
+                "vtt"
+              ]
+            }
+          }
+        ],
+        "restore": {
+          "expect": {
+            "model": {
+              "mode": "chose",
+              "label": "whisper-1General-purpose speech recognition model",
+              "nested": [
+                {
+                  "name": "response_format",
+                  "type": "select",
+                  "label": "Response Format",
+                  "default": "json",
+                  "options": [
+                    {
+                      "label": "JSON",
+                      "value": "json"
+                    },
+                    {
+                      "label": "Text",
+                      "value": "text"
+                    },
+                    {
+                      "label": "SRT",
+                      "value": "srt"
+                    },
+                    {
+                      "label": "Verbose JSON",
+                      "value": "verbose_json"
+                    },
+                    {
+                      "label": "VTT",
+                      "value": "vtt"
+                    }
+                  ]
+                }
+              ]
+            },
+            "response_format": {
+              "mode": "chose",
+              "label": "JSON"
+            }
+          },
+          "parameters": {
+            "__IMTCONN__": {
+              "data": {
+                "scoped": "true",
+                "connection": "openai-gpt-3"
+              },
+              "label": "architetto"
+            }
+          }
+        },
+        "designer": {
+          "x": 600,
+          "y": 0
+        },
+        "interface": [
+          {
+            "name": "text",
+            "type": "text",
+            "label": "Text"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:openai-gpt-3",
+            "label": "Connection",
+            "required": true
+          }
+        ]
+      },
+      "parameters": {
+        "__IMTCONN__": 13001345
+      }
+    },
+    {
+      "id": 5,
+      "mapper": {
+        "model": "gpt-4.1",
+        "top_p": "1",
+        "select": "chat",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Sei un assistente che analizza report vocali di cantiere e li struttura in formato JSON.\r\n\r\nIMPORTANTE: Prima di estrarre le informazioni, analizza attentamente la trascrizione dell'audio e correggi eventuali errori o imprecisioni dovuti a:\r\n- Parole pronunciate male o poco chiare\r\n- Errori di trascrizione automatica\r\n- Refusi o termini tecnici fraintesi\r\n- Frasi incomplete o corrette in corso d'opera\r\n\r\nDopo aver verificato e corretto la trascrizione, estrai queste informazioni:\r\n- numero: il numero del report di cantiere\r\n- indirizzo: via e città del cantiere\r\n- soggetti: nomi delle persone presenti\r\n- piano_seminterrato: descrizione lavori al piano seminterrato\r\n- piano_terra: descrizione lavori al piano terra  \r\n- piano_primo: descrizione lavori al primo piano\r\n\r\nSe una sezione non viene menzionata, metti \"Non specificato\".\r\n\r\nRispondi SOLO con un oggetto JSON valido in questo formato:\r\n{\r\n  \"numero\": \"001\",\r\n  \"indirizzo\": \"Via Roma 15, Milano\",\r\n  \"soggetti\": \"Arch. Rossi, Geom. Bianchi\",\r\n  \"piano_seminterrato\": \"Descrizione...\",\r\n  \"piano_terra\": \"Descrizione...\",\r\n  \"piano_primo\": \"Descrizione...\"\r\n}"
+          },
+          {
+            "role": "user",
+            "content": "{{3.text}}",
+            "imageDetail": "auto"
+          }
+        ],
+        "max_tokens": "2048",
+        "temperature": "0.3",
+        "n_completions": "1",
+        "response_format": "json_object",
+        "parseJSONResponse": false
+      },
+      "module": "openai-gpt-3:CreateCompletion",
+      "version": 1,
+      "metadata": {
+        "expect": [
+          {
+            "name": "select",
+            "type": "select",
+            "label": "Select Method",
+            "required": true,
+            "validate": {
+              "enum": [
+                "chat",
+                "prompt"
+              ]
+            }
+          },
+          {
+            "name": "temperature",
+            "type": "number",
+            "label": "Temperature",
+            "validate": {
+              "max": 2,
+              "min": 0
+            }
+          },
+          {
+            "name": "top_p",
+            "type": "number",
+            "label": "Top P",
+            "validate": {
+              "max": 1,
+              "min": 0
+            }
+          },
+          {
+            "name": "n_completions",
+            "type": "number",
+            "label": "Number"
+          },
+          {
+            "name": "frequency_penalty",
+            "type": "number",
+            "label": "Frequency Penalty",
+            "validate": {
+              "max": 2,
+              "min": -2
+            }
+          },
+          {
+            "name": "presence_penalty",
+            "type": "number",
+            "label": "Presence Penalty",
+            "validate": {
+              "max": 2,
+              "min": -2
+            }
+          },
+          {
+            "name": "logit_bias",
+            "spec": {
+              "name": "value",
+              "spec": [
+                {
+                  "name": "token",
+                  "type": "text",
+                  "label": "Token ID",
+                  "required": true
+                },
+                {
+                  "name": "probability",
+                  "type": "number",
+                  "label": "Probability",
+                  "required": true,
+                  "validate": {
+                    "max": 100,
+                    "min": -100
+                  }
+                }
+              ],
+              "type": "collection",
+              "label": "Token Probability"
+            },
+            "type": "array",
+            "label": "Token Probability"
+          },
+          {
+            "name": "seed",
+            "type": "integer",
+            "label": "Seed"
+          },
+          {
+            "name": "tool_choice",
+            "type": "select",
+            "label": "Tool Choice",
+            "validate": {
+              "enum": [
+                "none",
+                "auto",
+                "required"
+              ]
+            }
+          },
+          {
+            "name": "stop",
+            "spec": {
+              "name": "value",
+              "type": "text",
+              "label": "Stop Sequence"
+            },
+            "type": "array",
+            "label": "Stop Sequences",
+            "validate": {
+              "maxItems": 4
+            }
+          },
+          {
+            "name": "additionalParameters",
+            "spec": {
+              "name": "value",
+              "spec": [
+                {
+                  "name": "key",
+                  "type": "text",
+                  "label": "Parameter Name",
+                  "required": true
+                },
+                {
+                  "name": "type",
+                  "type": "select",
+                  "label": "Input Type",
+                  "options": [
+                    {
+                      "label": "Text",
+                      "value": "text",
+                      "nested": [
+                        {
+                          "name": "value",
+                          "type": "text",
+                          "label": "Parameter Value"
+                        }
+                      ],
+                      "default": true
+                    },
+                    {
+                      "label": "Number",
+                      "value": "number",
+                      "nested": [
+                        {
+                          "name": "value",
+                          "type": "number",
+                          "label": "Parameter Value"
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Boolean",
+                      "value": "boolean",
+                      "nested": [
+                        {
+                          "name": "value",
+                          "type": "boolean",
+                          "label": "Parameter Value"
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Date",
+                      "value": "date",
+                      "nested": [
+                        {
+                          "name": "value",
+                          "type": "date",
+                          "label": "Parameter Value"
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Any",
+                      "value": "any",
+                      "nested": [
+                        {
+                          "name": "value",
+                          "type": "any",
+                          "label": "Parameter Value"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "type": "collection",
+              "label": "Input Parameter"
+            },
+            "type": "array",
+            "label": "Other Input Parameters"
+          },
+          {
+            "name": "model",
+            "type": "select",
+            "label": "Model",
+            "required": true
+          },
+          {
+            "name": "max_tokens",
+            "type": "uinteger",
+            "label": "Max Output Tokens"
+          },
+          {
+            "name": "messages",
+            "spec": {
+              "name": "value",
+              "spec": [
+                {
+                  "name": "role",
+                  "type": "select",
+                  "label": "Role",
+                  "options": {
+                    "store": [
+                      {
+                        "label": "User",
+                        "value": "user",
+                        "nested": [
+                          {
+                            "help": "Text content of the message on behalf of the selected __Role__.",
+                            "name": "content",
+                            "type": "text",
+                            "label": "Text Content"
+                          },
+                          {
+                            "name": "imageInputType",
+                            "type": "select",
+                            "label": "Image Input Type",
+                            "options": [
+                              {
+                                "label": "URL",
+                                "value": "url",
+                                "nested": [
+                                  {
+                                    "help": "Make sure to use a publicly accessible URL.\nYou can test if your image is publicly accessible by opening the link in an incognito tab.",
+                                    "name": "imageUrl",
+                                    "type": "url",
+                                    "label": "Image URL"
+                                  }
+                                ]
+                              },
+                              {
+                                "label": "Image File",
+                                "value": "file",
+                                "nested": [
+                                  {
+                                    "name": "imageFile",
+                                    "spec": [
+                                      {
+                                        "help": "Accepted extensions: `.jpg`, `.jpeg`, `.png`, `.webp` and `.gif`.",
+                                        "name": "imageFilename",
+                                        "type": "filename",
+                                        "label": "Image Filename",
+                                        "semantic": "file:name",
+                                        "extension": [
+                                          "jpg",
+                                          "jpeg",
+                                          "png",
+                                          "webp",
+                                          "gif"
+                                        ]
+                                      },
+                                      {
+                                        "name": "imageData",
+                                        "type": "buffer",
+                                        "label": "Image Data",
+                                        "semantic": "file:data"
+                                      }
+                                    ],
+                                    "type": "collection",
+                                    "label": "Image"
+                                  }
+                                ]
+                              }
+                            ],
+                            "mappable": false
+                          },
+                          {
+                            "help": "Recommended value: `Auto`",
+                            "name": "imageDetail",
+                            "type": "select",
+                            "label": "Image Detail",
+                            "options": [
+                              {
+                                "label": "Auto",
+                                "value": "auto",
+                                "default": true
+                              },
+                              {
+                                "label": "High",
+                                "value": "high"
+                              },
+                              {
+                                "label": "Low",
+                                "value": "low"
+                              }
+                            ]
+                          }
+                        ],
+                        "default": true
+                      },
+                      {
+                        "label": "Assistant",
+                        "value": "assistant",
+                        "nested": [
+                          {
+                            "help": "Text content of the message on behalf of the selected __Role__.",
+                            "name": "content",
+                            "type": "text",
+                            "label": "Text Content"
+                          },
+                          {
+                            "mode": "edit",
+                            "name": "tool_calls",
+                            "spec": {
+                              "spec": [
+                                {
+                                  "name": "type",
+                                  "type": "hidden",
+                                  "default": "function"
+                                },
+                                {
+                                  "help": "Map this directly from the output of a previous **Create a Completion** module. Look for `Choices[]: Message.Tool Calls[]: ID`.",
+                                  "name": "id",
+                                  "type": "text",
+                                  "label": "Tool call ID"
+                                },
+                                {
+                                  "name": "function",
+                                  "spec": [
+                                    {
+                                      "help": "The name of the function previously called.",
+                                      "name": "name",
+                                      "type": "text",
+                                      "label": "Name",
+                                      "required": true
+                                    },
+                                    {
+                                      "help": "The arguments previously output by the AI.",
+                                      "name": "arguments",
+                                      "type": "text",
+                                      "label": "Arguments",
+                                      "required": true
+                                    }
+                                  ],
+                                  "type": "collection",
+                                  "label": "Function"
+                                }
+                              ],
+                              "type": "collection",
+                              "label": "Tool Call"
+                            },
+                            "type": "array",
+                            "label": "Tool Calls",
+                            "labels": {
+                              "add": "Add tool call"
+                            },
+                            "mappable": {
+                              "help": "You can map the entire `Choices[]: Message.Tool Calls` array from a previous Create a Completion module here."
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "label": "Developer / System",
+                        "value": "system",
+                        "nested": [
+                          {
+                            "help": "Text content of the message on behalf of the selected __Role__.",
+                            "name": "content",
+                            "type": "text",
+                            "label": "Text Content"
+                          }
+                        ]
+                      },
+                      {
+                        "label": "Tool",
+                        "value": "tool",
+                        "nested": [
+                          {
+                            "help": "The return of the function. This role should only be used when you have processed a previous function call and want to send the output of the function execution back to the AI.",
+                            "name": "content",
+                            "type": "text",
+                            "label": "Text Content",
+                            "required": true
+                          },
+                          {
+                            "help": "Map this directly from the output of a previous **Create a Completion** module. Look for `Choices[]: Message.Tool Calls[]: ID`.",
+                            "name": "tool_call_id",
+                            "type": "text",
+                            "label": "Tool Call ID.",
+                            "required": true
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "required": true
+                }
+              ],
+              "type": "collection",
+              "label": "Message"
+            },
+            "type": "array",
+            "label": "Messages",
+            "required": true
+          },
+          {
+            "name": "response_format",
+            "type": "select",
+            "label": "Response Format",
+            "validate": {
+              "enum": [
+                "text",
+                "json_object"
+              ]
+            }
+          },
+          {
+            "name": "parseJSONResponse",
+            "type": "boolean",
+            "label": "Parse JSON Response",
+            "required": true
+          }
+        ],
+        "restore": {
+          "expect": {
+            "stop": {
+              "mode": "chose"
+            },
+            "model": {
+              "mode": "chose",
+              "label": "gpt-4.1 (system)Smartest non-reasoning model"
+            },
+            "select": {
+              "label": "Create a Chat Completion (GPT and o1 models)"
+            },
+            "messages": {
+              "mode": "chose",
+              "items": [
+                {
+                  "role": {
+                    "mode": "chose",
+                    "label": "Developer / System"
+                  }
+                },
+                {
+                  "role": {
+                    "mode": "chose",
+                    "label": "User"
+                  },
+                  "imageDetail": {
+                    "mode": "chose",
+                    "label": "Auto"
+                  },
+                  "imageInputType": {
+                    "mode": "chose",
+                    "label": "Empty"
+                  }
+                }
+              ]
+            },
+            "logit_bias": {
+              "mode": "chose"
+            },
+            "tool_choice": {
+              "mode": "chose",
+              "label": "Empty"
+            },
+            "response_format": {
+              "mode": "chose",
+              "label": "JSON Object"
+            },
+            "parseJSONResponse": {
+              "mode": "chose"
+            },
+            "additionalParameters": {
+              "mode": "chose"
+            }
+          },
+          "parameters": {
+            "__IMTCONN__": {
+              "data": {
+                "scoped": "true",
+                "connection": "openai-gpt-3"
+              },
+              "label": "architetto"
+            }
+          }
+        },
+        "advanced": true,
+        "designer": {
+          "x": 900,
+          "y": 0
+        },
+        "interface": [
+          {
+            "name": "result",
+            "type": "any",
+            "label": "Result"
+          },
+          {
+            "name": "id",
+            "type": "text",
+            "label": "ID"
+          },
+          {
+            "name": "object",
+            "type": "text",
+            "label": "Object"
+          },
+          {
+            "name": "created",
+            "type": "date",
+            "label": "Created"
+          },
+          {
+            "name": "model",
+            "type": "text",
+            "label": "Model"
+          },
+          {
+            "name": "choices",
+            "spec": [
+              {
+                "name": "text",
+                "type": "text",
+                "label": "Text"
+              },
+              {
+                "name": "index",
+                "type": "number",
+                "label": "Index"
+              },
+              {
+                "name": "logprobs",
+                "type": "text",
+                "label": "Log Probs"
+              },
+              {
+                "name": "finish_reason",
+                "type": "text",
+                "label": "Finish Reason"
+              },
+              {
+                "name": "message",
+                "spec": [
+                  {
+                    "name": "role",
+                    "type": "text",
+                    "label": "Role"
+                  },
+                  {
+                    "name": "content",
+                    "type": "text",
+                    "label": "Content"
+                  },
+                  {
+                    "name": "tool_calls",
+                    "spec": [
+                      {
+                        "name": "id",
+                        "type": "text",
+                        "label": "ID"
+                      },
+                      {
+                        "name": "type",
+                        "type": "text",
+                        "label": "Type"
+                      },
+                      {
+                        "name": "function",
+                        "spec": [
+                          {
+                            "name": "name",
+                            "type": "text",
+                            "label": "Name"
+                          },
+                          {
+                            "name": "arguments",
+                            "type": "text",
+                            "label": "Arguments"
+                          }
+                        ],
+                        "type": "collection",
+                        "label": "Function"
+                      }
+                    ],
+                    "type": "array",
+                    "label": "Tool Calls"
+                  },
+                  {
+                    "name": "refusal",
+                    "type": "text",
+                    "label": "Refusal"
+                  },
+                  {
+                    "name": "annotations",
+                    "spec": [
+                      {
+                        "name": "type",
+                        "type": "text",
+                        "label": "Type"
+                      },
+                      {
+                        "name": "url_citation",
+                        "spec": [
+                          {
+                            "name": "end_index",
+                            "type": "number",
+                            "label": "End Index"
+                          },
+                          {
+                            "name": "start_index",
+                            "type": "number",
+                            "label": "Start Index"
+                          },
+                          {
+                            "name": "title",
+                            "type": "text",
+                            "label": "Title"
+                          },
+                          {
+                            "name": "url",
+                            "type": "text",
+                            "label": "URL"
+                          }
+                        ],
+                        "type": "collection",
+                        "label": "URL Citation"
+                      }
+                    ],
+                    "type": "array",
+                    "label": "Annotations"
+                  }
+                ],
+                "type": "collection",
+                "label": "Message"
+              }
+            ],
+            "type": "array",
+            "label": "Choices"
+          },
+          {
+            "name": "usage",
+            "spec": [
+              {
+                "name": "prompt_tokens",
+                "type": "number",
+                "label": "Prompt Tokens"
+              },
+              {
+                "name": "completion_tokens",
+                "type": "text",
+                "label": "Completion Tokens"
+              },
+              {
+                "name": "total_tokens",
+                "type": "number",
+                "label": "Total Tokens"
+              },
+              {
+                "name": "prompt_tokens_details",
+                "spec": [
+                  {
+                    "name": "cached_tokens",
+                    "type": "uinteger",
+                    "label": "Cached Tokens"
+                  },
+                  {
+                    "name": "text_tokens",
+                    "type": "uinteger",
+                    "label": "Text Tokens"
+                  },
+                  {
+                    "name": "image_tokens",
+                    "type": "uinteger",
+                    "label": "Image Tokens"
+                  },
+                  {
+                    "name": "audio_tokens",
+                    "type": "uinteger",
+                    "label": "Audio Tokens"
+                  }
+                ],
+                "type": "collection",
+                "label": "Prompt Tokens Details"
+              },
+              {
+                "name": "completion_tokens_details",
+                "spec": [
+                  {
+                    "name": "reasoning_tokens",
+                    "type": "uinteger",
+                    "label": "Reasoning Tokens"
+                  },
+                  {
+                    "name": "text_tokens",
+                    "type": "uinteger",
+                    "label": "Text Tokens"
+                  },
+                  {
+                    "name": "audio_tokens",
+                    "type": "uinteger",
+                    "label": "Audio Tokens"
+                  },
+                  {
+                    "name": "accepted_prediction_tokens",
+                    "type": "uinteger",
+                    "label": "Accepted Prediction Tokens"
+                  },
+                  {
+                    "name": "rejected_prediction_tokens",
+                    "type": "uinteger",
+                    "label": "Rejected Prediction Tokens"
+                  }
+                ],
+                "type": "collection",
+                "label": "Completion Tokens Details"
+              }
+            ],
+            "type": "collection",
+            "label": "Usage"
+          },
+          {
+            "name": "service_tier",
+            "type": "text",
+            "label": "Service Tier"
+          },
+          {
+            "name": "system_fingerprint",
+            "type": "text",
+            "label": "System Fingerprint"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:openai-gpt-3",
+            "label": "Connection",
+            "required": true
+          }
+        ]
+      },
+      "parameters": {
+        "__IMTCONN__": 13001345
+      }
+    },
+    {
+      "id": 6,
+      "mapper": {
+        "json": "{{5.choices[].message.content}}"
+      },
+      "module": "json:ParseJSON",
+      "version": 1,
+      "metadata": {
+        "expect": [
+          {
+            "name": "json",
+            "type": "text",
+            "label": "JSON string",
+            "required": true
+          }
+        ],
+        "restore": {
+          "parameters": {
+            "type": {
+              "label": "Choose a data structure"
+            }
+          }
+        },
+        "designer": {
+          "x": 1200,
+          "y": 0
+        },
+        "parameters": [
+          {
+            "name": "type",
+            "type": "udt",
+            "label": "Data structure"
+          }
+        ]
+      },
+      "parameters": {
+        "type": ""
+      }
+    },
+    {
+      "id": 25,
+      "mapper": {
+        "name": "REPORT CANTIERE N.{{6.numero}} in {{6.indirizzo}}",
+        "shared": false,
+        "folderId": "1Sy00jyISzFGEw6CKUNzAO6HhHwmzQeCc/1Z1lojL6ceOzWft82vhZ0LZEKjs615WH8",
+        "destination": "share"
+      },
+      "module": "google-drive:createAFolder",
+      "version": 4,
+      "metadata": {
+        "expect": [
+          {
+            "name": "destination",
+            "type": "select",
+            "label": "New Drive Location",
+            "required": true,
+            "validate": {
+              "enum": [
+                "drive",
+                "share",
+                "team"
+              ]
+            }
+          },
+          {
+            "name": "folderId",
+            "type": "folder",
+            "label": "New Folder Location",
+            "required": true
+          },
+          {
+            "name": "name",
+            "type": "text",
+            "label": "New Folder's Name"
+          },
+          {
+            "name": "shared",
+            "type": "boolean",
+            "label": "Share Folder",
+            "required": true
+          }
+        ],
+        "restore": {
+          "expect": {
+            "folderId": {
+              "mode": "chose",
+              "path": [
+                "ALICE - MARKETING",
+                "REPORT"
+              ]
+            },
+            "destination": {
+              "label": "Shared With Me"
+            }
+          },
+          "parameters": {
+            "__IMTCONN__": {
+              "data": {
+                "scoped": "true",
+                "connection": "google-restricted"
+              },
+              "label": "Architetti_Zapparoli (alicecrivellato@gmail.com)"
+            }
+          }
+        },
+        "designer": {
+          "x": 1500,
+          "y": 0
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:google-restricted",
+            "label": "Connection",
+            "required": true
+          }
+        ]
+      },
+      "parameters": {
+        "__IMTCONN__": 13357708
+      }
+    },
+    {
+      "id": 9,
+      "mapper": {
+        "name": "REPORT CANTIERE N.{{6.numero}} in {{6.indirizzo}}",
+        "footer": false,
+        "header": false,
+        "content": "<!DOCTYPE html>\n\n<html lang=\"it\">\n\n<head>\n\n    <meta charset=\"UTF-8\">\n\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\n    <title>Report di Cantiere N. {{6.numero}}</title>\n\n</head>\n\n<body>\n\n    <p style=\"text-align: center;\">\n\n        <img src=\"https://lh3.googleusercontent.com/d/16dPV0K8U0en2pufEPV1msTw9yXt62dqF\" \n\n             width=\"600\" \n\n             alt=\"Intestazione\">\n\n    </p>\n\n<p>____________________________________________________________________________</p>\n\n\n\n    \n\n    <h1 style=\"text-align: center;\">REPORT DI CANTIERE N. {{6.numero}}</h1>\n\n\n\n    <p><strong>Via:</strong> {{6.indirizzo}}</p>\n\n    <p><strong>Soggetti presenti:</strong> {{6.soggetti}}</p>\n\n    <br>\n\n    <h2 style=\"color: #4285f4;\">Piano Seminterrato</h2>\n\n    <p>{{6.piano_seminterrato}}</p>\n\n    <br>\n\n    <h2 style=\"color: #4285f4;\">Piano Terra</h2>\n\n    <p>{{6.piano_terra}}</p>\n\n    <br>\n\n    <h2 style=\"color: #4285f4;\">Piano Primo</h2>\n\n    <p>{{6.piano_primo}}</p>\n\n    <br>\n\n    <br>\n\n    <p><strong>FIRMA PER ACCETTAZIONE</strong></p>\n\n    <p>IL COMMITTENTE: _______________________________</p>\n\n    <p>L'IMPRESA: _______________________________</p>\n\n</body>\n\n</html>",
+        "folderId": "{{25.id}}",
+        "destination": "share"
+      },
+      "module": "google-docs:createADocument",
+      "version": 1,
+      "metadata": {
+        "expect": [
+          {
+            "name": "name",
+            "type": "text",
+            "label": "Name",
+            "required": true
+          },
+          {
+            "name": "content",
+            "type": "text",
+            "label": "Content",
+            "required": true
+          },
+          {
+            "name": "destination",
+            "type": "select",
+            "label": "Choose a Drive",
+            "required": true,
+            "validate": {
+              "enum": [
+                "drive",
+                "share",
+                "team"
+              ]
+            }
+          },
+          {
+            "name": "header",
+            "type": "boolean",
+            "label": "Insert a Header",
+            "required": true
+          },
+          {
+            "name": "footer",
+            "type": "boolean",
+            "label": "Insert a Footer",
+            "required": true
+          },
+          {
+            "name": "folderId",
+            "type": "folder",
+            "label": "New Document's Location",
+            "required": true
+          }
+        ],
+        "restore": {
+          "expect": {
+            "folderId": {
+              "mode": "edit",
+              "path": []
+            },
+            "destination": {
+              "label": "Shared With Me"
+            }
+          },
+          "parameters": {
+            "__IMTCONN__": {
+              "data": {
+                "scoped": "true",
+                "connection": "google"
+              },
+              "label": "Architetti_Zapparoli (alicecrivellato@gmail.com)"
+            }
+          }
+        },
+        "designer": {
+          "x": 1800,
+          "y": 0
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:google",
+            "label": "Connection",
+            "required": true
+          }
+        ]
+      },
+      "parameters": {
+        "__IMTCONN__": 13357571
+      }
+    },
+    {
+      "id": 26,
+      "mapper": {
+        "from": "drive",
+        "mode": "select",
+        "values": {
+          "6": "{{9.id}}"
+        },
+        "sheetId": "Foglio1",
+        "spreadsheetId": "/1ii3hOj83SHh2ceM-tc8-4cMjEYRGl6VmXJdavrgzl10",
+        "includesHeaders": true,
+        "insertDataOption": "INSERT_ROWS",
+        "valueInputOption": "USER_ENTERED",
+        "insertUnformatted": false
+      },
+      "module": "google-sheets:addRow",
+      "version": 2,
+      "metadata": {
+        "expect": [
+          {
+            "name": "mode",
+            "type": "select",
+            "label": "Search Method",
+            "required": true,
+            "validate": {
+              "enum": [
+                "select",
+                "fromAll",
+                "map"
+              ]
+            }
+          },
+          {
+            "name": "insertUnformatted",
+            "type": "boolean",
+            "label": "Unformatted",
+            "required": true
+          },
+          {
+            "name": "valueInputOption",
+            "type": "select",
+            "label": "Value input option",
+            "validate": {
+              "enum": [
+                "USER_ENTERED",
+                "RAW"
+              ]
+            }
+          },
+          {
+            "name": "insertDataOption",
+            "type": "select",
+            "label": "Insert data option",
+            "validate": {
+              "enum": [
+                "INSERT_ROWS",
+                "OVERWRITE"
+              ]
+            }
+          },
+          {
+            "name": "from",
+            "type": "select",
+            "label": "Drive",
+            "required": true,
+            "validate": {
+              "enum": [
+                "drive",
+                "share",
+                "team"
+              ]
+            }
+          },
+          {
+            "name": "spreadsheetId",
+            "type": "file",
+            "label": "Spreadsheet ID",
+            "required": true
+          },
+          {
+            "name": "sheetId",
+            "type": "select",
+            "label": "Sheet Name",
+            "required": true
+          },
+          {
+            "name": "includesHeaders",
+            "type": "select",
+            "label": "Table contains headers",
+            "required": true,
+            "validate": {
+              "enum": [
+                true,
+                false
+              ]
+            }
+          },
+          {
+            "name": "values",
+            "spec": [
+              {
+                "name": "0",
+                "type": "text",
+                "label": "REPORT CANTIERE N. (A)"
+              },
+              {
+                "name": "1",
+                "type": "text",
+                "label": "VIA. (B)"
+              },
+              {
+                "name": "2",
+                "type": "text",
+                "label": "SOGGETTI PRESENTI (C)"
+              },
+              {
+                "name": "3",
+                "type": "text",
+                "label": "PIANO SEMINTERRATO (D)"
+              },
+              {
+                "name": "4",
+                "type": "text",
+                "label": "PIANO TERRA (E)"
+              },
+              {
+                "name": "5",
+                "type": "text",
+                "label": "PIANO PRIMO (F)"
+              },
+              {
+                "name": "6",
+                "type": "text",
+                "label": "ID DOCS (G)"
+              },
+              {
+                "name": "7",
+                "type": "text",
+                "label": "(H)"
+              },
+              {
+                "name": "8",
+                "type": "text",
+                "label": "(I)"
+              },
+              {
+                "name": "9",
+                "type": "text",
+                "label": "(J)"
+              },
+              {
+                "name": "10",
+                "type": "text",
+                "label": "(K)"
+              },
+              {
+                "name": "11",
+                "type": "text",
+                "label": "(L)"
+              },
+              {
+                "name": "12",
+                "type": "text",
+                "label": "(M)"
+              },
+              {
+                "name": "13",
+                "type": "text",
+                "label": "(N)"
+              },
+              {
+                "name": "14",
+                "type": "text",
+                "label": "(O)"
+              },
+              {
+                "name": "15",
+                "type": "text",
+                "label": "(P)"
+              },
+              {
+                "name": "16",
+                "type": "text",
+                "label": "(Q)"
+              },
+              {
+                "name": "17",
+                "type": "text",
+                "label": "(R)"
+              },
+              {
+                "name": "18",
+                "type": "text",
+                "label": "(S)"
+              },
+              {
+                "name": "19",
+                "type": "text",
+                "label": "(T)"
+              },
+              {
+                "name": "20",
+                "type": "text",
+                "label": "(U)"
+              },
+              {
+                "name": "21",
+                "type": "text",
+                "label": "(V)"
+              },
+              {
+                "name": "22",
+                "type": "text",
+                "label": "(W)"
+              },
+              {
+                "name": "23",
+                "type": "text",
+                "label": "(X)"
+              },
+              {
+                "name": "24",
+                "type": "text",
+                "label": "(Y)"
+              },
+              {
+                "name": "25",
+                "type": "text",
+                "label": "(Z)"
+              }
+            ],
+            "type": "collection",
+            "label": "Values"
+          }
+        ],
+        "restore": {
+          "expect": {
+            "from": {
+              "label": "My Drive"
+            },
+            "mode": {
+              "label": "Search by path"
+            },
+            "sheetId": {
+              "label": "Foglio1"
+            },
+            "spreadsheetId": {
+              "path": [
+                "REPORT_PLANIMETRIA"
+              ]
+            },
+            "includesHeaders": {
+              "label": "Yes",
+              "nested": [
+                {
+                  "name": "values",
+                  "spec": [
+                    {
+                      "name": "0",
+                      "type": "text",
+                      "label": "REPORT CANTIERE N. (A)"
+                    },
+                    {
+                      "name": "1",
+                      "type": "text",
+                      "label": "VIA. (B)"
+                    },
+                    {
+                      "name": "2",
+                      "type": "text",
+                      "label": "SOGGETTI PRESENTI (C)"
+                    },
+                    {
+                      "name": "3",
+                      "type": "text",
+                      "label": "PIANO SEMINTERRATO (D)"
+                    },
+                    {
+                      "name": "4",
+                      "type": "text",
+                      "label": "PIANO TERRA (E)"
+                    },
+                    {
+                      "name": "5",
+                      "type": "text",
+                      "label": "PIANO PRIMO (F)"
+                    },
+                    {
+                      "name": "6",
+                      "type": "text",
+                      "label": "ID DOCS (G)"
+                    },
+                    {
+                      "name": "7",
+                      "type": "text",
+                      "label": "(H)"
+                    },
+                    {
+                      "name": "8",
+                      "type": "text",
+                      "label": "(I)"
+                    },
+                    {
+                      "name": "9",
+                      "type": "text",
+                      "label": "(J)"
+                    },
+                    {
+                      "name": "10",
+                      "type": "text",
+                      "label": "(K)"
+                    },
+                    {
+                      "name": "11",
+                      "type": "text",
+                      "label": "(L)"
+                    },
+                    {
+                      "name": "12",
+                      "type": "text",
+                      "label": "(M)"
+                    },
+                    {
+                      "name": "13",
+                      "type": "text",
+                      "label": "(N)"
+                    },
+                    {
+                      "name": "14",
+                      "type": "text",
+                      "label": "(O)"
+                    },
+                    {
+                      "name": "15",
+                      "type": "text",
+                      "label": "(P)"
+                    },
+                    {
+                      "name": "16",
+                      "type": "text",
+                      "label": "(Q)"
+                    },
+                    {
+                      "name": "17",
+                      "type": "text",
+                      "label": "(R)"
+                    },
+                    {
+                      "name": "18",
+                      "type": "text",
+                      "label": "(S)"
+                    },
+                    {
+                      "name": "19",
+                      "type": "text",
+                      "label": "(T)"
+                    },
+                    {
+                      "name": "20",
+                      "type": "text",
+                      "label": "(U)"
+                    },
+                    {
+                      "name": "21",
+                      "type": "text",
+                      "label": "(V)"
+                    },
+                    {
+                      "name": "22",
+                      "type": "text",
+                      "label": "(W)"
+                    },
+                    {
+                      "name": "23",
+                      "type": "text",
+                      "label": "(X)"
+                    },
+                    {
+                      "name": "24",
+                      "type": "text",
+                      "label": "(Y)"
+                    },
+                    {
+                      "name": "25",
+                      "type": "text",
+                      "label": "(Z)"
+                    }
+                  ],
+                  "type": "collection",
+                  "label": "Values"
+                }
+              ]
+            },
+            "insertDataOption": {
+              "mode": "chose",
+              "label": "Insert rows"
+            },
+            "valueInputOption": {
+              "mode": "chose",
+              "label": "User entered"
+            },
+            "insertUnformatted": {
+              "mode": "chose"
+            }
+          },
+          "parameters": {
+            "__IMTCONN__": {
+              "data": {
+                "scoped": "true",
+                "connection": "google"
+              },
+              "label": "Architetti_Zapparoli (alicecrivellato@gmail.com)"
+            }
+          }
+        },
+        "designer": {
+          "x": 2100,
+          "y": 0
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:google",
+            "label": "Connection",
+            "required": true
+          }
+        ]
+      },
+      "parameters": {
+        "__IMTCONN__": 13357571
+      }
+    }
+  ],
+  "name": "AUDIO",
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "designer": {
+      "orphans": []
+    },
+    "scenario": {
+      "dlq": false,
+      "slots": null,
+      "dataloss": false,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "roundtrips": 1,
+      "sequential": false,
+      "confidential": false,
+      "freshVariables": false,
+      "autoCommitTriggerLast": true
+    }
+  },
+  "scheduling": {
+    "type": "immediately",
+    "maximum_runs_per_minute": null
+  },
+  "interface": {
+    "input": [],
+    "output": []
+  }
+}

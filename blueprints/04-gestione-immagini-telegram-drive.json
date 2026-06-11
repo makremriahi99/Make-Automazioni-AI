@@ -1,0 +1,1395 @@
+{
+  "flow": [
+    {
+      "id": 1,
+      "mapper": {},
+      "module": "telegram:WatchUpdates",
+      "version": 1,
+      "metadata": {
+        "restore": {
+          "parameters": {
+            "__IMTHOOK__": {
+              "data": {
+                "editable": "false"
+              },
+              "label": "Architetto_Immagini"
+            }
+          }
+        },
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "parameters": [
+          {
+            "name": "__IMTHOOK__",
+            "type": "hook:telegramapi",
+            "label": "Webhook",
+            "required": true
+          }
+        ]
+      },
+      "parameters": {
+        "__IMTHOOK__": 3701227
+      }
+    },
+    {
+      "id": 26,
+      "mapper": {
+        "array": "{{1.message.attachment}}"
+      },
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "metadata": {
+        "expect": [
+          {
+            "mode": "edit",
+            "name": "array",
+            "spec": [],
+            "type": "array",
+            "label": "Array"
+          }
+        ],
+        "restore": {
+          "expect": {
+            "array": {
+              "mode": "edit"
+            }
+          }
+        },
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      },
+      "parameters": {}
+    },
+    {
+      "id": 12,
+      "mapper": {
+        "fileId": "{{1.message.document.file_id}}"
+      },
+      "module": "telegram:DownloadFile",
+      "version": 1,
+      "metadata": {
+        "expect": [
+          {
+            "name": "fileId",
+            "type": "text",
+            "label": "File ID",
+            "required": true
+          },
+          {
+            "name": "fileId",
+            "type": "text",
+            "label": "File ID",
+            "required": true
+          },
+          {
+            "name": "fileId",
+            "type": "text",
+            "label": "File ID",
+            "required": true
+          }
+        ],
+        "restore": {
+          "parameters": {
+            "__IMTCONN__": {
+              "data": {
+                "scoped": "true",
+                "connection": "telegram"
+              },
+              "label": "Architetto_Immagini"
+            }
+          }
+        },
+        "designer": {
+          "x": 600,
+          "y": 0
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:telegram",
+            "label": "Connection",
+            "required": true
+          }
+        ]
+      },
+      "parameters": {
+        "__IMTCONN__": 13324111
+      }
+    },
+    {
+      "id": 13,
+      "mapper": {
+        "data": "{{12.fileOutput}}",
+        "select": "value",
+        "convert": false,
+        "filename": "{{12.fileName}}",
+        "folderId": "1Sy00jyISzFGEw6CKUNzAO6HhHwmzQeCc/1jfJmcpKw87hBT8_wqEpatXA22WcyjDLC",
+        "destination": "share"
+      },
+      "module": "google-drive:uploadAFile",
+      "version": 4,
+      "metadata": {
+        "expect": [
+          {
+            "name": "select",
+            "type": "select",
+            "label": "Enter a Folder ID",
+            "required": true,
+            "validate": {
+              "enum": [
+                "map",
+                "value"
+              ]
+            }
+          },
+          {
+            "name": "title",
+            "type": "text",
+            "label": "New File Name"
+          },
+          {
+            "name": "filename",
+            "type": "text",
+            "label": "File Name",
+            "required": true
+          },
+          {
+            "name": "data",
+            "type": "buffer",
+            "label": "Data",
+            "required": true
+          },
+          {
+            "name": "convert",
+            "type": "boolean",
+            "label": "Convert a File",
+            "required": true
+          },
+          {
+            "name": "destination",
+            "type": "select",
+            "label": "New Drive Location",
+            "required": true,
+            "validate": {
+              "enum": [
+                "drive",
+                "share",
+                "team"
+              ]
+            }
+          },
+          {
+            "name": "folderId",
+            "type": "folder",
+            "label": "New Folder Location",
+            "required": true
+          },
+          {
+            "name": "select",
+            "type": "select",
+            "label": "Enter a Folder ID",
+            "required": true,
+            "validate": {
+              "enum": [
+                "map",
+                "value"
+              ]
+            }
+          },
+          {
+            "name": "title",
+            "type": "text",
+            "label": "New File Name"
+          },
+          {
+            "name": "filename",
+            "type": "text",
+            "label": "File Name",
+            "required": true
+          },
+          {
+            "name": "data",
+            "type": "buffer",
+            "label": "Data",
+            "required": true
+          },
+          {
+            "name": "convert",
+            "type": "boolean",
+            "label": "Convert a File",
+            "required": true
+          },
+          {
+            "name": "destination",
+            "type": "select",
+            "label": "New Drive Location",
+            "required": true,
+            "validate": {
+              "enum": [
+                "drive",
+                "share",
+                "team"
+              ]
+            }
+          },
+          {
+            "name": "folderId",
+            "type": "folder",
+            "label": "New Folder Location",
+            "required": true
+          }
+        ],
+        "restore": {
+          "expect": {
+            "select": {
+              "label": "Select from the list"
+            },
+            "folderId": {
+              "mode": "chose",
+              "path": [
+                "ALICE - MARKETING",
+                "Report-Foto"
+              ]
+            },
+            "destination": {
+              "label": "Shared With Me"
+            }
+          },
+          "parameters": {
+            "__IMTCONN__": {
+              "data": {
+                "scoped": "true",
+                "connection": "google-restricted"
+              },
+              "label": "Architetti_Zapparoli (alicecrivellato@gmail.com)"
+            }
+          }
+        },
+        "designer": {
+          "x": 900,
+          "y": 0
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:google-restricted",
+            "label": "Connection",
+            "required": true
+          }
+        ]
+      },
+      "parameters": {
+        "__IMTCONN__": 13357708
+      }
+    },
+    {
+      "id": 18,
+      "mapper": {
+        "file": "{{13.id}}",
+        "role": "reader",
+        "type": "anyone",
+        "select": "file",
+        "destination": "share",
+        "allowFileDiscovery": false
+      },
+      "module": "google-drive:shareAFileFolder",
+      "version": 4,
+      "metadata": {
+        "expect": [
+          {
+            "name": "destination",
+            "type": "select",
+            "label": "Choose a Drive",
+            "required": true,
+            "validate": {
+              "enum": [
+                "drive",
+                "share",
+                "team"
+              ]
+            }
+          },
+          {
+            "name": "select",
+            "type": "select",
+            "label": "Select",
+            "required": true,
+            "validate": {
+              "enum": [
+                "file",
+                "folder"
+              ]
+            }
+          },
+          {
+            "name": "role",
+            "type": "select",
+            "label": "Role",
+            "required": true,
+            "validate": {
+              "enum": [
+                "owner",
+                "writer",
+                "commenter",
+                "reader"
+              ]
+            }
+          },
+          {
+            "name": "type",
+            "type": "select",
+            "label": "Type",
+            "required": true,
+            "validate": {
+              "enum": [
+                "user",
+                "group",
+                "domain",
+                "anyone"
+              ]
+            }
+          },
+          {
+            "mode": "edit",
+            "name": "file",
+            "type": "file",
+            "label": "File ID",
+            "required": true
+          },
+          {
+            "name": "allowFileDiscovery",
+            "type": "boolean",
+            "label": "Allow File Discovery",
+            "required": true
+          },
+          {
+            "name": "destination",
+            "type": "select",
+            "label": "Choose a Drive",
+            "required": true,
+            "validate": {
+              "enum": [
+                "drive",
+                "share",
+                "team"
+              ]
+            }
+          },
+          {
+            "name": "select",
+            "type": "select",
+            "label": "Select",
+            "required": true,
+            "validate": {
+              "enum": [
+                "file",
+                "folder"
+              ]
+            }
+          },
+          {
+            "name": "role",
+            "type": "select",
+            "label": "Role",
+            "required": true,
+            "validate": {
+              "enum": [
+                "owner",
+                "writer",
+                "commenter",
+                "reader"
+              ]
+            }
+          },
+          {
+            "name": "type",
+            "type": "select",
+            "label": "Type",
+            "required": true,
+            "validate": {
+              "enum": [
+                "user",
+                "group",
+                "domain",
+                "anyone"
+              ]
+            }
+          },
+          {
+            "mode": "edit",
+            "name": "file",
+            "type": "file",
+            "label": "File ID",
+            "required": true
+          },
+          {
+            "name": "allowFileDiscovery",
+            "type": "boolean",
+            "label": "Allow File Discovery",
+            "required": true
+          }
+        ],
+        "restore": {
+          "expect": {
+            "file": {
+              "mode": "edit",
+              "path": []
+            },
+            "role": {
+              "mode": "chose",
+              "label": "Reader"
+            },
+            "type": {
+              "mode": "chose",
+              "label": "Anyone"
+            },
+            "select": {
+              "label": "File"
+            },
+            "destination": {
+              "label": "Shared With Me"
+            },
+            "allowFileDiscovery": {
+              "mode": "chose"
+            }
+          },
+          "parameters": {
+            "__IMTCONN__": {
+              "data": {
+                "scoped": "true",
+                "connection": "google-restricted"
+              },
+              "label": "Architetti_Zapparoli (alicecrivellato@gmail.com)"
+            }
+          }
+        },
+        "designer": {
+          "x": 1200,
+          "y": 0
+        },
+        "interface": [
+          {
+            "name": "fileId",
+            "type": "text",
+            "label": "File ID"
+          },
+          {
+            "name": "kind",
+            "type": "text",
+            "label": "Kind"
+          },
+          {
+            "name": "id",
+            "type": "text",
+            "label": "Permission ID"
+          },
+          {
+            "name": "type",
+            "type": "text",
+            "label": "Type"
+          },
+          {
+            "name": "shareLink",
+            "type": "url",
+            "label": "Share Link"
+          },
+          {
+            "name": "emailAddress",
+            "type": "text",
+            "label": "Email Address"
+          },
+          {
+            "name": "domain",
+            "type": "text",
+            "label": "Domain"
+          },
+          {
+            "name": "role",
+            "type": "text",
+            "label": "Role"
+          },
+          {
+            "name": "allowFileDiscovery",
+            "type": "boolean",
+            "label": "Allow File Discovery"
+          },
+          {
+            "name": "displayName",
+            "type": "text",
+            "label": "Display Name"
+          },
+          {
+            "name": "photoLink",
+            "type": "text",
+            "label": "Photo Link"
+          },
+          {
+            "name": "expirationTime",
+            "type": "date",
+            "label": "Expiration Time"
+          },
+          {
+            "name": "teamDrivePermissionDetails",
+            "spec": {
+              "spec": [
+                {
+                  "name": "teamDrivePermissionType",
+                  "type": "text",
+                  "label": "Team Drive Permission Type"
+                },
+                {
+                  "name": "role",
+                  "type": "text",
+                  "label": "Role"
+                },
+                {
+                  "name": "inheritedFrom",
+                  "type": "text",
+                  "label": "Inherited From"
+                },
+                {
+                  "name": "inherited",
+                  "type": "boolean",
+                  "label": "Inherited"
+                }
+              ],
+              "type": "collection"
+            },
+            "type": "array",
+            "label": "Team Drive Permission Details"
+          },
+          {
+            "name": "permissionDetails",
+            "spec": {
+              "spec": [
+                {
+                  "name": "permissionType",
+                  "type": "text",
+                  "label": "Permission Type"
+                },
+                {
+                  "name": "role",
+                  "type": "text",
+                  "label": "Role"
+                },
+                {
+                  "name": "inheritedFrom",
+                  "type": "text",
+                  "label": "Inherited From"
+                },
+                {
+                  "name": "inherited",
+                  "type": "boolean",
+                  "label": "Inherited"
+                }
+              ],
+              "type": "collection"
+            },
+            "type": "array",
+            "label": "Permission Details"
+          },
+          {
+            "name": "deleted",
+            "type": "boolean",
+            "label": "Deleted"
+          },
+          {
+            "name": "pendingOwner",
+            "type": "boolean",
+            "label": "Pending Owner"
+          },
+          {
+            "name": "webContentLink",
+            "type": "url",
+            "label": "Web Content Link"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:google-restricted",
+            "label": "Connection",
+            "required": true
+          }
+        ]
+      },
+      "parameters": {
+        "__IMTCONN__": 13357708
+      }
+    },
+    {
+      "id": 28,
+      "mapper": {
+        "file": "{{18.fileId}}",
+        "select": "map",
+        "formatDrawings": "image/jpeg",
+        "formatDocuments": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "formatSpreadsheets": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "formatPresentations": "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+      },
+      "module": "google-drive:getAFile",
+      "version": 4,
+      "metadata": {
+        "expect": [
+          {
+            "name": "select",
+            "type": "select",
+            "label": "Enter a File ID",
+            "required": true,
+            "validate": {
+              "enum": [
+                "map",
+                "value"
+              ]
+            }
+          },
+          {
+            "name": "formatDocuments",
+            "type": "select",
+            "label": "Convert Google Documents Files to Format",
+            "required": true,
+            "validate": {
+              "enum": [
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                "application/pdf",
+                "application/vnd.oasis.opendocument.text",
+                "text/html",
+                "text/plain",
+                "application/rtf",
+                "text/markdown"
+              ]
+            }
+          },
+          {
+            "name": "formatSpreadsheets",
+            "type": "select",
+            "label": "Convert Google Spreadsheets Files to Format",
+            "required": true,
+            "validate": {
+              "enum": [
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                "application/x-vnd.oasis.opendocument.spreadsheet",
+                "application/pdf",
+                "text/csv"
+              ]
+            }
+          },
+          {
+            "name": "formatPresentations",
+            "type": "select",
+            "label": "Convert Google Slides Files to Format",
+            "required": true,
+            "validate": {
+              "enum": [
+                "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+                "application/pdf"
+              ]
+            }
+          },
+          {
+            "name": "formatDrawings",
+            "type": "select",
+            "label": "Convert Google Drawings Files to Format",
+            "required": true,
+            "validate": {
+              "enum": [
+                "image/jpeg",
+                "image/png",
+                "image/svg+xml",
+                "application/pdf"
+              ]
+            }
+          },
+          {
+            "name": "file",
+            "type": "text",
+            "label": "File ID",
+            "required": true
+          }
+        ],
+        "restore": {
+          "expect": {
+            "select": {
+              "label": "Enter manually"
+            },
+            "formatDrawings": {
+              "label": "JPEG"
+            },
+            "formatDocuments": {
+              "label": "MS Word Document"
+            },
+            "formatSpreadsheets": {
+              "label": "MS Excel"
+            },
+            "formatPresentations": {
+              "label": "MS PowerPoint"
+            }
+          },
+          "parameters": {
+            "__IMTCONN__": {
+              "data": {
+                "scoped": "true",
+                "connection": "google-restricted"
+              },
+              "label": "Architetti_Zapparoli (alicecrivellato@gmail.com)"
+            }
+          }
+        },
+        "designer": {
+          "x": 1500,
+          "y": 0
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:google-restricted",
+            "label": "Connection",
+            "required": true
+          }
+        ]
+      },
+      "parameters": {
+        "__IMTCONN__": 13357708
+      }
+    },
+    {
+      "id": 41,
+      "mapper": {
+        "from": "drive",
+        "limit": "1",
+        "orderBy": "G",
+        "sheetId": "Foglio1",
+        "fieldType": "string",
+        "sortOrder": "desc",
+        "spreadsheetId": "1ii3hOj83SHh2ceM-tc8-4cMjEYRGl6VmXJdavrgzl10",
+        "tableFirstRow": "A1:Z1",
+        "includesHeaders": true,
+        "valueRenderOption": "FORMATTED_VALUE",
+        "dateTimeRenderOption": "FORMATTED_STRING"
+      },
+      "module": "google-sheets:filterRows",
+      "version": 2,
+      "metadata": {
+        "expect": [
+          {
+            "name": "from",
+            "type": "select",
+            "label": "Search Method",
+            "required": true,
+            "validate": {
+              "enum": [
+                "drive",
+                "share"
+              ]
+            }
+          },
+          {
+            "name": "valueRenderOption",
+            "type": "select",
+            "label": "Value render option",
+            "validate": {
+              "enum": [
+                "FORMATTED_VALUE",
+                "UNFORMATTED_VALUE",
+                "FORMULA"
+              ]
+            }
+          },
+          {
+            "name": "dateTimeRenderOption",
+            "type": "select",
+            "label": "Date and time render option",
+            "validate": {
+              "enum": [
+                "SERIAL_NUMBER",
+                "FORMATTED_STRING"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "type": "uinteger",
+            "label": "Limit"
+          },
+          {
+            "name": "spreadsheetId",
+            "type": "select",
+            "label": "Spreadsheet ID",
+            "required": true
+          },
+          {
+            "name": "sheetId",
+            "type": "select",
+            "label": "Sheet Name",
+            "required": true
+          },
+          {
+            "name": "includesHeaders",
+            "type": "select",
+            "label": "Table contains headers",
+            "required": true,
+            "validate": {
+              "enum": [
+                true,
+                false
+              ]
+            }
+          },
+          {
+            "name": "tableFirstRow",
+            "type": "select",
+            "label": "Column range",
+            "required": true,
+            "validate": {
+              "enum": [
+                "A1:Z1",
+                "A1:BZ1",
+                "A1:CZ1",
+                "A1:DZ1",
+                "A1:MZ1",
+                "A1:ZZ1",
+                "A1:AZZ1",
+                "A1:BZZ1",
+                "A1:CZZ1",
+                "A1:DZZ1",
+                "A1:MZZ1",
+                "A1:ZZZ1"
+              ]
+            }
+          },
+          {
+            "name": "filter",
+            "type": "filter",
+            "label": "Filter",
+            "options": "rpc://google-sheets/2/rpcGetFilterKeys?includesHeaders=true"
+          },
+          {
+            "name": "orderBy",
+            "type": "select",
+            "label": "Order by"
+          },
+          {
+            "name": "sortOrder",
+            "type": "select",
+            "label": "Sort order",
+            "validate": {
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          {
+            "name": "fieldType",
+            "type": "select",
+            "label": "Field Type",
+            "validate": {
+              "enum": [
+                "string",
+                "number",
+                "date"
+              ]
+            }
+          }
+        ],
+        "restore": {
+          "expect": {
+            "from": {
+              "label": "Select from My Drive"
+            },
+            "orderBy": {
+              "mode": "chose",
+              "label": "ID DOCS (G)"
+            },
+            "sheetId": {
+              "mode": "chose",
+              "label": "Foglio1"
+            },
+            "fieldType": {
+              "mode": "chose",
+              "label": "String"
+            },
+            "sortOrder": {
+              "mode": "chose",
+              "label": "Descending"
+            },
+            "spreadsheetId": {
+              "mode": "chose",
+              "label": "REPORT_PLANIMETRIA"
+            },
+            "tableFirstRow": {
+              "label": "A-Z"
+            },
+            "includesHeaders": {
+              "mode": "chose",
+              "label": "Yes"
+            },
+            "valueRenderOption": {
+              "mode": "chose",
+              "label": "Formatted value"
+            },
+            "dateTimeRenderOption": {
+              "mode": "chose",
+              "label": "Formatted string"
+            }
+          },
+          "parameters": {
+            "__IMTCONN__": {
+              "data": {
+                "scoped": "true",
+                "connection": "google"
+              },
+              "label": "Architetti_Zapparoli (alicecrivellato@gmail.com)"
+            }
+          }
+        },
+        "designer": {
+          "x": 1800,
+          "y": 0
+        },
+        "interface": [
+          {
+            "name": "__IMTLENGTH__",
+            "type": "uinteger",
+            "label": "Total number of bundles"
+          },
+          {
+            "name": "__IMTINDEX__",
+            "type": "uinteger",
+            "label": "Bundle order position"
+          },
+          {
+            "name": "__ROW_NUMBER__",
+            "type": "number",
+            "label": "Row number"
+          },
+          {
+            "name": "__SPREADSHEET_ID__",
+            "type": "text",
+            "label": "Spreadsheet ID"
+          },
+          {
+            "name": "__SHEET__",
+            "type": "text",
+            "label": "Sheet"
+          },
+          {
+            "name": "0",
+            "type": "text",
+            "label": "REPORT CANTIERE N. (A)"
+          },
+          {
+            "name": "1",
+            "type": "text",
+            "label": "VIA. (B)"
+          },
+          {
+            "name": "2",
+            "type": "text",
+            "label": "SOGGETTI PRESENTI (C)"
+          },
+          {
+            "name": "3",
+            "type": "text",
+            "label": "PIANO SEMINTERRATO (D)"
+          },
+          {
+            "name": "4",
+            "type": "text",
+            "label": "PIANO TERRA (E)"
+          },
+          {
+            "name": "5",
+            "type": "text",
+            "label": "PIANO PRIMO (F)"
+          },
+          {
+            "name": "6",
+            "type": "text",
+            "label": "ID DOCS (G)"
+          },
+          {
+            "name": "7",
+            "type": "text",
+            "label": "(H)"
+          },
+          {
+            "name": "8",
+            "type": "text",
+            "label": "(I)"
+          },
+          {
+            "name": "9",
+            "type": "text",
+            "label": "(J)"
+          },
+          {
+            "name": "10",
+            "type": "text",
+            "label": "(K)"
+          },
+          {
+            "name": "11",
+            "type": "text",
+            "label": "(L)"
+          },
+          {
+            "name": "12",
+            "type": "text",
+            "label": "(M)"
+          },
+          {
+            "name": "13",
+            "type": "text",
+            "label": "(N)"
+          },
+          {
+            "name": "14",
+            "type": "text",
+            "label": "(O)"
+          },
+          {
+            "name": "15",
+            "type": "text",
+            "label": "(P)"
+          },
+          {
+            "name": "16",
+            "type": "text",
+            "label": "(Q)"
+          },
+          {
+            "name": "17",
+            "type": "text",
+            "label": "(R)"
+          },
+          {
+            "name": "18",
+            "type": "text",
+            "label": "(S)"
+          },
+          {
+            "name": "19",
+            "type": "text",
+            "label": "(T)"
+          },
+          {
+            "name": "20",
+            "type": "text",
+            "label": "(U)"
+          },
+          {
+            "name": "21",
+            "type": "text",
+            "label": "(V)"
+          },
+          {
+            "name": "22",
+            "type": "text",
+            "label": "(W)"
+          },
+          {
+            "name": "23",
+            "type": "text",
+            "label": "(X)"
+          },
+          {
+            "name": "24",
+            "type": "text",
+            "label": "(Y)"
+          },
+          {
+            "name": "25",
+            "type": "text",
+            "label": "(Z)"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:google",
+            "label": "Connection",
+            "required": true
+          }
+        ]
+      },
+      "parameters": {
+        "__IMTCONN__": 13357571
+      }
+    },
+    {
+      "id": 45,
+      "mapper": {
+        "filter": "image",
+        "select": "map",
+        "document": "{{41.`6`}}",
+        "includeTabsContent": true
+      },
+      "module": "google-docs:getADocument",
+      "version": 1,
+      "metadata": {
+        "expect": [
+          {
+            "name": "select",
+            "type": "select",
+            "label": "Get Content of a Document",
+            "required": true,
+            "validate": {
+              "enum": [
+                "map",
+                "dropdown"
+              ]
+            }
+          },
+          {
+            "name": "includeTabsContent",
+            "type": "boolean",
+            "label": "Include Tabs Content",
+            "required": true
+          },
+          {
+            "name": "filter",
+            "type": "select",
+            "label": "Filter",
+            "required": true,
+            "validate": {
+              "enum": [
+                "image",
+                "drawing",
+                "chart"
+              ]
+            }
+          },
+          {
+            "name": "document",
+            "type": "text",
+            "label": "Document ID",
+            "required": true
+          },
+          {
+            "name": "select",
+            "type": "select",
+            "label": "Get Content of a Document",
+            "required": true,
+            "validate": {
+              "enum": [
+                "map",
+                "dropdown"
+              ]
+            }
+          },
+          {
+            "name": "includeTabsContent",
+            "type": "boolean",
+            "label": "Include Tabs Content",
+            "required": true
+          },
+          {
+            "name": "filter",
+            "type": "select",
+            "label": "Filter",
+            "required": true,
+            "validate": {
+              "enum": [
+                "image",
+                "drawing",
+                "chart"
+              ]
+            }
+          },
+          {
+            "name": "document",
+            "type": "text",
+            "label": "Document ID",
+            "required": true
+          }
+        ],
+        "restore": {
+          "expect": {
+            "filter": {
+              "label": "Image"
+            },
+            "select": {
+              "label": "By Mapping"
+            }
+          },
+          "parameters": {
+            "__IMTCONN__": {
+              "data": {
+                "scoped": "true",
+                "connection": "google"
+              },
+              "label": "Architetti_Zapparoli (alicecrivellato@gmail.com)"
+            }
+          }
+        },
+        "designer": {
+          "x": 2100,
+          "y": 0
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:google",
+            "label": "Connection",
+            "required": true
+          }
+        ]
+      },
+      "parameters": {
+        "__IMTCONN__": 13357571
+      }
+    },
+    {
+      "id": 19,
+      "mapper": {
+        "uri": "{{28.webContentLink}}",
+        "choose": "dropdown",
+        "select": "document",
+        "document": "{{41.`6`}}",
+        "destination": "drive",
+        "width_magnitude": "125",
+        "height_magnitude": "150"
+      },
+      "module": "google-docs:addAnImageToADocument",
+      "version": 1,
+      "metadata": {
+        "expect": [
+          {
+            "name": "choose",
+            "type": "select",
+            "label": "Select a Document",
+            "required": true,
+            "validate": {
+              "enum": [
+                "mapping",
+                "dropdown"
+              ]
+            }
+          },
+          {
+            "name": "destination",
+            "type": "select",
+            "label": "Choose a Drive",
+            "required": true,
+            "validate": {
+              "enum": [
+                "drive",
+                "share",
+                "team"
+              ]
+            }
+          },
+          {
+            "name": "document",
+            "type": "file",
+            "label": "Document ID",
+            "required": true
+          },
+          {
+            "name": "select",
+            "type": "select",
+            "label": "Insert an Image",
+            "required": true,
+            "validate": {
+              "enum": [
+                "location",
+                "document",
+                "segment"
+              ]
+            }
+          },
+          {
+            "name": "uri",
+            "type": "url",
+            "label": "Image URL",
+            "required": true
+          },
+          {
+            "name": "height_magnitude",
+            "type": "number",
+            "label": "Height Magnitude in Points"
+          },
+          {
+            "name": "width_magnitude",
+            "type": "number",
+            "label": "Width Magnitude in Points"
+          }
+        ],
+        "restore": {
+          "expect": {
+            "choose": {
+              "label": "By Dropdown"
+            },
+            "select": {
+              "label": "By appending to the document"
+            },
+            "document": {
+              "mode": "edit",
+              "path": []
+            },
+            "destination": {
+              "label": "My Drive"
+            }
+          },
+          "parameters": {
+            "__IMTCONN__": {
+              "data": {
+                "scoped": "true",
+                "connection": "google"
+              },
+              "label": "Architetti_Zapparoli (alicecrivellato@gmail.com)"
+            }
+          }
+        },
+        "advanced": true,
+        "designer": {
+          "x": 2400,
+          "y": 0
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:google",
+            "label": "Connection",
+            "required": true
+          }
+        ]
+      },
+      "parameters": {
+        "__IMTCONN__": 13357571
+      }
+    }
+  ],
+  "name": "IMMAGINI",
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "designer": {
+      "orphans": []
+    },
+    "scenario": {
+      "dlq": false,
+      "slots": null,
+      "dataloss": false,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "roundtrips": 1,
+      "sequential": false,
+      "confidential": false,
+      "freshVariables": false,
+      "autoCommitTriggerLast": true
+    }
+  },
+  "scheduling": {
+    "type": "immediately"
+  },
+  "interface": {
+    "input": [],
+    "output": []
+  }
+}

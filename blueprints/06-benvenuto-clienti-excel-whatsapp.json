@@ -1,0 +1,93 @@
+{
+  "flow": [
+    {
+      "id": 1,
+      "mapper": {},
+      "module": "microsoft-excel:watchWorksheetRows",
+      "version": 2,
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "parameters": {
+        "limit": 2,
+        "selectB": "my",
+        "emptyRow": true,
+        "workbook": "/Make.com.xlsx",
+        "worksheet": "Foglio1",
+        "__IMTCONN__": 0
+      }
+    },
+    {
+      "id": 3,
+      "mapper": {
+        "model": "gpt-4o",
+        "top_p": "1",
+        "select": "chat",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Scrivi un messaggio di benvenuto professionale e cordiale per:\nNome: {{1.row.a}}\nIl messaggio deve essere breve, caldo e personale."
+          }
+        ],
+        "max_tokens": "2048",
+        "temperature": "1",
+        "n_completions": "1",
+        "response_format": "text"
+      },
+      "module": "openai-gpt-3:CreateCompletion",
+      "version": 1,
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      },
+      "parameters": {
+        "__IMTCONN__": 0
+      }
+    },
+    {
+      "id": 4,
+      "mapper": {
+        "to": "YOUR_WHATSAPP_PHONE_NUMBER_ID",
+        "type": "text",
+        "text": "{{3.choices[].message.content}}"
+      },
+      "module": "whatsapp-business-cloud:sendMessage",
+      "version": 1,
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      },
+      "parameters": {
+        "__IMTCONN__": 0
+      }
+    }
+  ],
+  "name": "Benvenuto Clienti Excel + WhatsApp",
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "designer": {
+      "orphans": []
+    },
+    "scenario": {
+      "dlq": false,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "roundtrips": 1,
+      "sequential": false,
+      "freshVariables": false,
+      "autoCommitTriggerLast": true
+    }
+  },
+  "scheduling": {
+    "type": "indefinitely",
+    "interval": 900
+  }
+}

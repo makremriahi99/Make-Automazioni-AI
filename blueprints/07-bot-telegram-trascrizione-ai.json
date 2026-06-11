@@ -1,0 +1,106 @@
+{
+  "flow": [
+    {
+      "id": 14,
+      "mapper": {},
+      "module": "telegram:WatchUpdates",
+      "version": 1,
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "parameters": {
+        "__IMTHOOK__": 0
+      }
+    },
+    {
+      "id": 15,
+      "filter": {
+        "name": "SOLO_AUDIO",
+        "conditions": [
+          [
+            {
+              "a": "{{14.message.voice}}",
+              "o": "exist"
+            }
+          ]
+        ]
+      },
+      "mapper": {
+        "model": "whisper-1",
+        "fileData": "{{14.message.voice.file_id}}",
+        "fileName": "{{14.message.voice.file_id}}",
+        "language": "it",
+        "temperature": "1",
+        "response_format": "json"
+      },
+      "module": "openai-gpt-3:CreateTranscription",
+      "version": 1,
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      },
+      "parameters": {
+        "__IMTCONN__": 0
+      }
+    },
+    {
+      "id": 17,
+      "mapper": {},
+      "module": "openai-gpt-3:createModelResponse",
+      "version": 1,
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 16,
+      "mapper": {
+        "name": "Trascrizione_{{formatDate(now; \"DD-MM-YYYY_HH-mm\")}}",
+        "footer": false,
+        "header": false,
+        "content": "{{15.text}}",
+        "folderId": "YOUR_GOOGLE_DRIVE_FOLDER_ID",
+        "destination": "drive"
+      },
+      "module": "google-docs:createADocument",
+      "version": 1,
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0
+        }
+      },
+      "parameters": {
+        "__IMTCONN__": 0
+      }
+    }
+  ],
+  "name": "Bot Telegram Trascrizione Audio AI",
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "designer": {
+      "orphans": []
+    },
+    "scenario": {
+      "dlq": false,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "roundtrips": 1,
+      "sequential": false,
+      "freshVariables": false,
+      "autoCommitTriggerLast": true
+    }
+  },
+  "scheduling": {
+    "type": "immediately"
+  }
+}

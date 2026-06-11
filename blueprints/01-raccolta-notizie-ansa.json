@@ -1,0 +1,141 @@
+{
+  "flow": [
+    {
+      "id": 4,
+      "mapper": {
+        "url": "https://www.ansa.it/sito/ansait_rss.xml",
+        "gzip": true,
+        "password": "",
+        "username": "",
+        "maxResults": "20",
+        "filterDateTo": "",
+        "filterDateFrom": "{{addHours(now; -24)}}"
+      },
+      "module": "rss:ActionReadArticles",
+      "version": 4,
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:google",
+            "label": "Connection",
+            "required": true
+          }
+        ]
+      },
+      "parameters": {
+        "include": []
+      }
+    }
+  ],
+  "name": "ANSA_NEWS",
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "designer": {
+      "orphans": [
+        [
+          {
+            "id": 7,
+            "filter": {
+              "name": "Filtro",
+              "conditions": [
+                [
+                  {
+                    "a": "{{4.description}}",
+                    "b": "lavoro",
+                    "o": "text:contain:ci"
+                  }
+                ],
+                [
+                  {
+                    "a": "{{4.description}}",
+                    "b": "pensioni",
+                    "o": "text:contain:ci"
+                  }
+                ],
+                [
+                  {
+                    "a": "{{4.title}}",
+                    "b": "lavoro",
+                    "o": "text:contain:ci"
+                  }
+                ],
+                [
+                  {
+                    "a": "{{4.title}}",
+                    "b": "carriera",
+                    "o": "text:contain:ci"
+                  }
+                ],
+                [
+                  {
+                    "a": "{{4.title}}",
+                    "b": "disoccupazione",
+                    "o": "text:contain:ci"
+                  }
+                ],
+                [
+                  {
+                    "a": "{{4.title}}",
+                    "b": "assunzioni",
+                    "o": "text:contain:ci"
+                  }
+                ],
+                [
+                  {
+                    "a": "{{4.title}}",
+                    "b": "licenziamenti",
+                    "o": "text:contain:ci"
+                  }
+                ]
+              ]
+            },
+            "mapper": {
+              "from": "share",
+              "mode": "select",
+              "values": {
+                "0": "{{4.title}}",
+                "1": "{{4.url}}"
+              },
+              "sheetId": "Sheet1",
+              "spreadsheetId": "YOUR_SPREADSHEET_ID",
+              "includesHeaders": true,
+              "insertDataOption": "INSERT_ROWS",
+              "valueInputOption": "USER_ENTERED",
+              "insertUnformatted": false
+            },
+            "module": "google-sheets:addRow",
+            "version": 2,
+            "metadata": {
+              "designer": {
+                "x": 300,
+                "y": 0
+              }
+            },
+            "parameters": {
+              "__IMTCONN__": 0
+            }
+          }
+        ]
+      ]
+    },
+    "scenario": {
+      "dlq": false,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "roundtrips": 1,
+      "sequential": false,
+      "freshVariables": false,
+      "autoCommitTriggerLast": true
+    }
+  },
+  "scheduling": {
+    "type": "indefinitely",
+    "interval": 900
+  }
+}

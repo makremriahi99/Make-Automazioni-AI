@@ -1,0 +1,84 @@
+{
+  "flow": [
+    {
+      "id": 14,
+      "mapper": {},
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "parameters": {
+        "hook": 0,
+        "maxResults": 1
+      }
+    },
+    {
+      "id": 13,
+      "mapper": {
+        "name": "{{14.`Nome e Cognome`}}",
+        "footer": false,
+        "header": false,
+        "content": "<!-- HTML: Questionario nutrizionale con tutti i campi del form webhook. Variabili: {{14.`Nome e Cognome`}}, {{14.Email}}, {{14.Eta}}, {{14.COLAZIONE}}, {{14.PRANZO}}, {{14.CENA}}, ecc. -->",
+        "folderId": "YOUR_GOOGLE_DRIVE_FOLDER_ID",
+        "destination": "drive"
+      },
+      "module": "google-docs:createADocument",
+      "version": 1,
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      },
+      "parameters": {
+        "__IMTCONN__": 0
+      }
+    },
+    {
+      "id": 18,
+      "mapper": {
+        "to": [
+          "{{14.Email}}"
+        ],
+        "subject": "La tua prima visita - {{14.`Nome e Cognome`}}",
+        "content": "<!-- HTML: Email di benvenuto paziente. Variabili: {{14.`Nome e Cognome`}}, {{14.Email}} -->",
+        "bodyType": "rawHtml"
+      },
+      "module": "google-email:sendAnEmail",
+      "version": 4,
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      },
+      "parameters": {
+        "__IMTCONN__": 0
+      }
+    }
+  ],
+  "name": "Form Clienti Anamnesi + Email Benvenuto",
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "designer": {
+      "orphans": []
+    },
+    "scenario": {
+      "dlq": false,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "roundtrips": 1,
+      "sequential": false,
+      "freshVariables": false,
+      "autoCommitTriggerLast": true
+    }
+  },
+  "scheduling": {
+    "type": "immediately"
+  }
+}
